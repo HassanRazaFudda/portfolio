@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-surface: #141313;
+  --color-surface-card: #171717;
+  --color-surface-elevated: #201f1f;
+  --color-border: #262626;
+  --color-border-hover: #3a3a3a;
+  --color-primary: #ffffff;
+  --color-secondary: #4edea3;
+  --color-secondary-dim: #2bb880;
+  --color-muted: #a3a3a3;
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #c4c7c8;
+  --color-error-text: #fca5a5;
+  --color-accent: #a3defe;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #e5e2e1;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Selection */
+::selection {
+  background: rgba(78, 222, 163, 0.2);
+  color: #4edea3;
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(78, 222, 163, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(78, 222, 163, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(78, 222, 163, 0);
+  }
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+.bento-card {
+  background-color: #171717;
+  border: 1px solid #262626;
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-card:hover {
+  border-color: #3a3a3a;
+  box-shadow: 0 0 20px rgba(78, 222, 163, 0.05);
+}
+
+.bento-card-green:hover {
+  border-color: #4edea3;
+  box-shadow: 0 0 20px rgba(78, 222, 163, 0.1);
+}
+
+.code-window {
+  background-color: #171717;
+  border: 1px solid #262626;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.code-titlebar {
+  background-color: #201f1f;
+  border-bottom: 1px solid #262626;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot-red { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; }
+.dot-yellow { width: 12px; height: 12px; border-radius: 50%; background: #eab308; }
+.dot-green { width: 12px; height: 12px; border-radius: 50%; background: #4edea3; }
+
+/* Typography */
+.text-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.tag {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid #262626;
+  color: #a3a3a3;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #4edea3 0%, #a3defe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* Contact form styles */
+.form-input {
+  width: 100%;
+  background-color: #171717;
+  border: 1px solid #262626;
+  border-radius: 0.5rem;
+  padding: 12px 16px;
+  color: #e5e2e1;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #4edea3;
+  box-shadow: 0 0 0 3px rgba(78, 222, 163, 0.1);
+}
+
+.form-input::placeholder {
+  color: #525252;
+}
