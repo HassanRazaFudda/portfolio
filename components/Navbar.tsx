@@ -1,24 +1,21 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 
 const navLinks = [
-  { href: "#work", label: "work" },
-  { href: "#stack", label: "stack" },
+  { href: "#work", label: "projects" },
   { href: "#experience", label: "experience" },
+  { href: "#stack", label: "stack" },
   { href: "#contact", label: "contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hiredHovered, setHiredHovered] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -26,63 +23,143 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[#262626]"
-          : "bg-transparent"
-      }`}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        transition: "all 0.3s ease",
+        backgroundColor: scrolled ? "rgba(10,10,10,0.96)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+        borderBottom: scrolled ? "1px solid #262626" : "none",
+      }}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo / Brand */}
-        <a href="#" className="flex items-center gap-2 group">
-          <span className="font-mono text-sm font-bold text-[#4EDEA3] group-hover:text-[#4EDEA3]/80 transition-colors">
+      <div
+        className="container-main"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingTop: "1rem",
+          paddingBottom: "1rem",
+        }}
+      >
+        {/* Logo */}
+        <a
+          href="#"
+          style={{ display: "flex", alignItems: "center", gap: "6px", textDecoration: "none" }}
+        >
+          <span
+            style={{
+              fontFamily: "var(--font-jetbrains), 'JetBrains Mono', monospace",
+              fontSize: "14px",
+              fontWeight: 700,
+              color: "#4EDEA3",
+            }}
+          >
             ROOT@PORTFOLIO:~#
           </span>
-          <span className="font-mono text-sm text-[#4EDEA3] animate-pulse">█</span>
+          <span style={{ fontFamily: "monospace", color: "#4EDEA3", opacity: 0.9 }}>█</span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "2rem",
+          }}
+          className="nav-desktop"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="font-mono text-sm text-[#A3A3A3] hover:text-[#4EDEA3] transition-colors duration-200 relative group"
+              style={{
+                fontFamily: "var(--font-jetbrains), monospace",
+                fontSize: "14px",
+                color: "#A3A3A3",
+                textDecoration: "none",
+                transition: "color 0.2s",
+              }}
+              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#4EDEA3")}
+              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#A3A3A3")}
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#4EDEA3] group-hover:w-full transition-all duration-300" />
             </a>
           ))}
+
+          {/* CTA Button */}
           <a
             href="#contact"
             id="nav-cta"
-            className="font-mono text-sm px-4 py-2 border border-[#4EDEA3] text-[#4EDEA3] rounded hover:bg-[#4EDEA3] hover:text-[#0A0A0A] transition-all duration-200 font-medium"
+            style={{
+              fontFamily: "var(--font-jetbrains), 'JetBrains Mono', monospace",
+              fontSize: "13px",
+              fontWeight: 500,
+              padding: "8px 18px",
+              border: "1px solid #4EDEA3",
+              borderRadius: "6px",
+              color: hiredHovered ? "#0A0A0A" : "#4EDEA3",
+              backgroundColor: hiredHovered ? "#4EDEA3" : "transparent",
+              textDecoration: "none",
+              transition: "all 0.2s ease",
+              display: "inline-block",
+              cursor: "pointer",
+            }}
+            onMouseEnter={() => setHiredHovered(true)}
+            onMouseLeave={() => setHiredHovered(false)}
           >
             $ hire --me
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile toggle */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          className="nav-mobile-toggle"
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            padding: "8px",
+            display: "none",
+          }}
         >
-          <span className={`w-5 h-px bg-[#A3A3A3] transition-all duration-200 ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`w-5 h-px bg-[#A3A3A3] transition-all duration-200 ${mobileOpen ? "opacity-0" : ""}`} />
-          <span className={`w-5 h-px bg-[#A3A3A3] transition-all duration-200 ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
+            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
+            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
+          </div>
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#0A0A0A]/98 border-b border-[#262626] px-6 py-4 flex flex-col gap-4">
+        <div
+          style={{
+            background: "rgba(10,10,10,0.99)",
+            borderBottom: "1px solid #262626",
+            padding: "1rem 1.5rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="font-mono text-sm text-[#A3A3A3] hover:text-[#4EDEA3] transition-colors"
+              style={{
+                fontFamily: "var(--font-jetbrains), monospace",
+                fontSize: "14px",
+                color: "#A3A3A3",
+                textDecoration: "none",
+              }}
             >
               {link.label}
             </a>
@@ -90,7 +167,16 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setMobileOpen(false)}
-            className="font-mono text-sm px-4 py-2 border border-[#4EDEA3] text-[#4EDEA3] rounded hover:bg-[#4EDEA3] hover:text-[#0A0A0A] transition-all text-center"
+            style={{
+              fontFamily: "var(--font-jetbrains), monospace",
+              fontSize: "13px",
+              padding: "10px 16px",
+              border: "1px solid #4EDEA3",
+              color: "#4EDEA3",
+              borderRadius: "6px",
+              textDecoration: "none",
+              textAlign: "center",
+            }}
           >
             $ hire --me
           </a>

@@ -17,34 +17,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hassan Raza — Senior Backend Engineer & AI Integrator",
+  title: "Hassan Raza — Senior Node.js Developer & Software Architect",
   description:
-    "I help growing startups build reliable architectures, integrate AI workflows, and scale systems seamlessly. Specializing in Node.js, Next.js, PostgreSQL, and AWS.",
+    "I build scalable backend architectures, optimize high-traffic databases, and integrate AI workflows for enterprise applications. Currently leading backend development at TapTap Technologies.",
   keywords: [
     "Hassan Raza",
+    "Node.js Developer",
+    "Software Architect",
     "Backend Engineer",
-    "AI Integration",
-    "Node.js",
     "NestJS",
     "PostgreSQL",
     "MongoDB",
     "AWS",
-    "Freelance Developer",
-    "Pakistan",
+    "TypeScript",
   ],
   authors: [{ name: "Hassan Raza" }],
   openGraph: {
-    title: "Hassan Raza — Senior Backend Engineer & AI Integrator",
+    title: "Hassan Raza — Senior Node.js Developer & Software Architect",
     description:
-      "Helping startups build reliable architectures, integrate AI workflows, and scale systems seamlessly.",
+      "Scalable backend architectures, high-traffic database optimization, and AI workflow integration.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassan Raza — Senior Backend Engineer & AI Integrator",
+    title: "Hassan Raza — Senior Node.js Developer & Software Architect",
     description:
-      "Helping startups build reliable architectures, integrate AI workflows, and scale systems seamlessly.",
+      "Scalable backend architectures, high-traffic database optimization, and AI workflow integration.",
   },
   robots: {
     index: true,
