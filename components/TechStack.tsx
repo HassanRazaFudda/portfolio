@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
+import { Reveal, Stagger, revealItem } from "./Reveal";
+
 const stackCategories = [
   {
     label: "Languages",
@@ -28,20 +31,25 @@ const stackCategories = [
 ];
 
 export default function TechStack() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="stack" className="section" style={{ scrollMarginTop: "5rem" }}>
       <div className="container-main">
-        <div className="section-header">
+        <Reveal className="section-header">
           <span className="text-label" style={{ color: "#525252" }}>stack</span>
           <h2 style={{ fontSize: "1.875rem", fontWeight: 700, color: "white", marginTop: "0.5rem", letterSpacing: "-0.02em" }}>
             Tech Stack
           </h2>
-        </div>
+        </Reveal>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+        <Stagger style={{ display: "flex", flexDirection: "column", gap: "0" }}>
           {stackCategories.map((cat, i) => (
-            <div
+            <motion.div
               key={i}
+              variants={revealItem}
+              whileHover={reduceMotion ? undefined : { x: 6 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{
                 display: "grid",
                 gridTemplateColumns: "160px 1fr",
@@ -66,8 +74,10 @@ export default function TechStack() {
               {/* Tags */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                 {cat.items.map((item) => (
-                  <span
+                  <motion.span
                     key={item}
+                    whileHover={reduceMotion ? undefined : { y: -3, scale: 1.04, borderColor: "#4EDEA3", color: "#4EDEA3" }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                     style={{
                       fontFamily: "var(--font-jetbrains), monospace",
                       fontSize: "12px",
@@ -75,25 +85,16 @@ export default function TechStack() {
                       border: "1px solid #262626",
                       color: "#a3a3a3",
                       borderRadius: "4px",
-                      transition: "border-color 0.15s, color 0.15s",
                       cursor: "default",
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "#4EDEA3";
-                      (e.currentTarget as HTMLElement).style.color = "#4EDEA3";
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "#262626";
-                      (e.currentTarget as HTMLElement).style.color = "#a3a3a3";
                     }}
                   >
                     {item}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

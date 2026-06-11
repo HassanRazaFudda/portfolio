@@ -17,9 +17,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hassan Raza — Senior Node.js Developer & Software Architect",
+  metadataBase: new URL("https://www.hassan-raza.live"),
+  applicationName: "Hassan Raza Portfolio",
+  title: {
+    default: "Hassan Raza - Senior Node.js Developer & Software Architect",
+    template: "%s | Hassan Raza",
+  },
   description:
-    "I build scalable backend architectures, optimize high-traffic databases, and integrate AI workflows for enterprise applications. Currently leading backend development at TapTap Technologies.",
+    "Senior Node.js developer and software architect building scalable backend systems, REST APIs, NestJS applications, database optimizations, and AI workflow integrations.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Hassan Raza",
     "Node.js Developer",
@@ -30,20 +38,40 @@ export const metadata: Metadata = {
     "MongoDB",
     "AWS",
     "TypeScript",
+    "REST API Developer",
+    "AI Integration Developer",
+    "MongoDB Developer",
+    "PostgreSQL Developer",
+    "NestJS Developer",
+    "Backend Consultant",
   ],
   authors: [{ name: "Hassan Raza" }],
+  creator: "Hassan Raza",
+  publisher: "Hassan Raza",
+  category: "Technology",
   openGraph: {
-    title: "Hassan Raza — Senior Node.js Developer & Software Architect",
+    title: "Hassan Raza - Senior Node.js Developer & Software Architect",
     description:
-      "Scalable backend architectures, high-traffic database optimization, and AI workflow integration.",
+      "Backend engineering portfolio covering Node.js, NestJS, REST APIs, MongoDB, PostgreSQL, AWS, and AI workflow integrations.",
+    url: "/",
+    siteName: "Hassan Raza",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Hassan Raza - Senior Node.js Developer and Software Architect",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassan Raza — Senior Node.js Developer & Software Architect",
+    title: "Hassan Raza - Senior Node.js Developer & Software Architect",
     description:
-      "Scalable backend architectures, high-traffic database optimization, and AI workflow integration.",
+      "Backend engineering portfolio covering Node.js, NestJS, REST APIs, MongoDB, PostgreSQL, AWS, and AI workflow integrations.",
+    images: ["/twitter-image"],
   },
   robots: {
     index: true,

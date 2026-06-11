@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { href: "#work", label: "projects" },
@@ -16,7 +16,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -29,11 +32,11 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 50,
-        transition: "all 0.3s ease",
-        backgroundColor: scrolled ? "rgba(10,10,10,0.96)" : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: scrolled ? "1px solid #262626" : "none",
+        transition: "background-color 0.3s ease",
+        backgroundColor: scrolled || mobileOpen ? "rgba(10,10,10,0.98)" : "rgba(10,10,10,0.92)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        borderBottom: "1px solid #262626",
       }}
     >
       <div
@@ -46,25 +49,46 @@ export default function Navbar() {
           paddingBottom: "1rem",
         }}
       >
-        {/* Logo */}
         <a
           href="#"
-          style={{ display: "flex", alignItems: "center", gap: "6px", textDecoration: "none" }}
+          aria-label="Hassan Raza portfolio home"
+          style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0, textDecoration: "none" }}
         >
           <span
+            style={{
+              width: "28px",
+              height: "28px",
+              borderRadius: "7px",
+              background: "#4EDEA3",
+              color: "#0A0A0A",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+              fontFamily: "var(--font-jetbrains), 'JetBrains Mono', monospace",
+              fontSize: "11px",
+              fontWeight: 800,
+            }}
+          >
+            HR
+          </span>
+          <span
+            className="nav-logo-text"
             style={{
               fontFamily: "var(--font-jetbrains), 'JetBrains Mono', monospace",
               fontSize: "14px",
               fontWeight: 700,
               color: "#4EDEA3",
+              whiteSpace: "nowrap",
             }}
           >
             ROOT@PORTFOLIO:~#
           </span>
-          <span style={{ fontFamily: "monospace", color: "#4EDEA3", opacity: 0.9 }}>█</span>
+          <span className="nav-cursor" style={{ fontFamily: "monospace", color: "#4EDEA3", opacity: 0.9 }}>
+            _
+          </span>
         </a>
 
-        {/* Desktop Nav */}
         <div
           style={{
             display: "flex",
@@ -84,14 +108,13 @@ export default function Navbar() {
                 textDecoration: "none",
                 transition: "color 0.2s",
               }}
-              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#4EDEA3")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#A3A3A3")}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#4EDEA3")}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#A3A3A3")}
             >
               {link.label}
             </a>
           ))}
 
-          {/* CTA Button */}
           <a
             href="#contact"
             id="nav-cta"
@@ -116,37 +139,45 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
           aria-label="Toggle menu"
+          aria-controls="mobile-navigation"
+          aria-expanded={mobileOpen}
           className="nav-mobile-toggle"
           style={{
-            background: "none",
-            border: "none",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "40px",
+            height: "40px",
+            background: "#171717",
+            border: "1px solid #262626",
+            borderRadius: "8px",
             cursor: "pointer",
-            padding: "8px",
+            padding: 0,
             display: "none",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
-            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
-            <span style={{ display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px" }} />
+          <div style={{ position: "relative", width: "20px", height: "14px" }}>
+            <span style={{ position: "absolute", left: 0, top: mobileOpen ? "6px" : 0, display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px", transform: mobileOpen ? "rotate(45deg)" : "none", transition: "all 0.2s" }} />
+            <span style={{ position: "absolute", left: 0, top: "6px", display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px", opacity: mobileOpen ? 0 : 1, transition: "opacity 0.2s" }} />
+            <span style={{ position: "absolute", left: 0, top: mobileOpen ? "6px" : "12px", display: "block", width: "20px", height: "1.5px", background: "#A3A3A3", borderRadius: "1px", transform: mobileOpen ? "rotate(-45deg)" : "none", transition: "all 0.2s" }} />
           </div>
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
         <div
+          id="mobile-navigation"
           style={{
             background: "rgba(10,10,10,0.99)",
             borderBottom: "1px solid #262626",
-            padding: "1rem 1.5rem",
+            boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
+            padding: "0.75rem 1.5rem 1.25rem",
             display: "flex",
             flexDirection: "column",
-            gap: "1rem",
+            gap: "0.5rem",
           }}
         >
           {navLinks.map((link) => (
@@ -159,6 +190,8 @@ export default function Navbar() {
                 fontSize: "14px",
                 color: "#A3A3A3",
                 textDecoration: "none",
+                padding: "0.75rem 0",
+                borderBottom: "1px solid #171717",
               }}
             >
               {link.label}
@@ -172,10 +205,12 @@ export default function Navbar() {
               fontSize: "13px",
               padding: "10px 16px",
               border: "1px solid #4EDEA3",
+              background: "rgba(78,222,163,0.08)",
               color: "#4EDEA3",
               borderRadius: "6px",
               textDecoration: "none",
               textAlign: "center",
+              marginTop: "0.25rem",
             }}
           >
             $ hire --me

@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
+import { Reveal, Stagger, revealItem } from "./Reveal";
+
 const projects = [
   {
     tag: "Solution Architect, Full Stack",
@@ -28,22 +31,27 @@ const projects = [
 ];
 
 export default function CaseStudies() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="work" className="section" style={{ scrollMarginTop: "5rem" }}>
       <div className="container-main">
-        <div className="section-header">
+        <Reveal className="section-header">
           <span className="text-label" style={{ color: "#525252" }}>projects</span>
           <h2 style={{ fontSize: "1.875rem", fontWeight: 700, color: "white", marginTop: "0.5rem", letterSpacing: "-0.02em" }}>
             Selected Projects
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid-3">
+        <Stagger className="grid-3">
           {projects.map((p, i) => (
-            <div
+            <motion.div
               key={i}
+              variants={revealItem}
               className="bento-card"
-              style={{ padding: "1.75rem", display: "flex", flexDirection: "column", gap: "1rem" }}
+              whileHover={reduceMotion ? undefined : { y: -8, scale: 1.015, borderColor: "#4EDEA3", boxShadow: "0 24px 60px rgba(78,222,163,0.09)" }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              style={{ padding: "1.75rem", display: "flex", flexDirection: "column", gap: "1rem", transformStyle: "preserve-3d" }}
             >
               {/* Role tag */}
               <span
@@ -84,8 +92,9 @@ export default function CaseStudies() {
                 }}
               >
                 {p.tech.map((t) => (
-                  <span
+                  <motion.span
                     key={t}
+                    whileHover={reduceMotion ? undefined : { y: -2, color: "#4EDEA3", borderColor: "#4EDEA3" }}
                     style={{
                       fontFamily: "var(--font-jetbrains), monospace",
                       fontSize: "11px",
@@ -96,12 +105,12 @@ export default function CaseStudies() {
                     }}
                   >
                     {t}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

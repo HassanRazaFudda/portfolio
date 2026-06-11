@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
+import { Reveal, Stagger, revealItem } from "./Reveal";
+
 const experiences = [
   {
     company: "TapTap Technologies",
@@ -67,20 +70,25 @@ const experiences = [
 ];
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="experience" className="section" style={{ scrollMarginTop: "5rem" }}>
       <div className="container-main">
-        <div className="section-header">
+        <Reveal className="section-header">
           <span className="text-label" style={{ color: "#525252" }}>experience</span>
           <h2 style={{ fontSize: "1.875rem", fontWeight: 700, color: "white", marginTop: "0.5rem", letterSpacing: "-0.02em" }}>
             Work History
           </h2>
-        </div>
+        </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "0" }}>
+        <Stagger style={{ display: "grid", gridTemplateColumns: "1fr", gap: "0" }}>
           {experiences.map((exp, i) => (
-            <div
+            <motion.div
               key={i}
+              variants={revealItem}
+              whileHover={reduceMotion ? undefined : { x: 6 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 3fr",
@@ -89,7 +97,6 @@ export default function Experience() {
                 borderBottom: i < experiences.length - 1 ? "1px solid #1a1a1a" : "none",
               }}
             >
-              {/* Left col — company & meta */}
               <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   {exp.active && (
@@ -112,13 +119,13 @@ export default function Experience() {
                 )}
               </div>
 
-              {/* Right col — details */}
               <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                 <p style={{ fontSize: "14px", color: "#737373", lineHeight: 1.7 }}>{exp.details}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.375rem" }}>
                   {exp.tags.map((t) => (
-                    <span
+                    <motion.span
                       key={t}
+                      whileHover={reduceMotion ? undefined : { y: -2, color: "#4EDEA3", borderColor: "#4EDEA3" }}
                       style={{
                         fontFamily: "var(--font-jetbrains), monospace",
                         fontSize: "11px",
@@ -129,13 +136,13 @@ export default function Experience() {
                       }}
                     >
                       {t}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

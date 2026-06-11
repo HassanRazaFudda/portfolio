@@ -1,5 +1,8 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
+import { Reveal, Stagger, revealItem } from "./Reveal";
+
 const education = [
   {
     degree: "BS Software Engineering",
@@ -24,19 +27,21 @@ const certifications = [
 ];
 
 export default function Education() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="education" className="section" style={{ scrollMarginTop: "5rem" }}>
       <div className="container-main">
-        <div className="section-header">
+        <Reveal className="section-header">
           <span className="text-label" style={{ color: "#525252" }}>education</span>
           <h2 style={{ fontSize: "1.875rem", fontWeight: 700, color: "white", marginTop: "0.5rem", letterSpacing: "-0.02em" }}>
             Education & Certifications
           </h2>
-        </div>
+        </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "#1a1a1a", borderRadius: "10px", overflow: "hidden" }}>
+        <Stagger style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "#1a1a1a", borderRadius: "10px", overflow: "hidden" }}>
           {/* Education */}
-          <div style={{ background: "#0f0f0f", padding: "2rem" }}>
+          <motion.div variants={revealItem} whileHover={reduceMotion ? undefined : { y: -4 }} style={{ background: "#0f0f0f", padding: "2rem" }}>
             <span className="text-label" style={{ color: "#525252", marginBottom: "1.25rem", display: "block" }}>
               Degree
             </span>
@@ -48,10 +53,10 @@ export default function Education() {
                 </p>
               </div>
             ))}
-          </div>
+          </motion.div>
 
           {/* Certifications */}
-          <div style={{ background: "#0f0f0f", padding: "2rem" }}>
+          <motion.div variants={revealItem} whileHover={reduceMotion ? undefined : { y: -4 }} style={{ background: "#0f0f0f", padding: "2rem" }}>
             <span className="text-label" style={{ color: "#525252", marginBottom: "1.25rem", display: "block" }}>
               Certifications
             </span>
@@ -65,8 +70,8 @@ export default function Education() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </Stagger>
       </div>
     </section>
   );
