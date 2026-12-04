@@ -190,7 +190,7 @@ export default function Home() {
               alt={site.photoAlt}
               width={site.photo.width}
               height={site.photo.height}
-              sizes="(min-width: 768px) 30vw, 100vw"
+              sizes="320px"
               className="mt-8 w-full max-w-xs rounded-2xl"
             />
           )}

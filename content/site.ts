@@ -16,8 +16,8 @@ export const site = {
     href: "https://www.upwork.com/freelancers/~012827350606774644",
   },
   resume: "/hassan-raza-resume.pdf",
-  // Set to an image path in /public once a real photo is approved, e.g. "/about/hassan-raza.webp".
-  photo: null as null | { src: string; width: number; height: number },
+  // Portrait shown on About and in the home "About me" section (set to null to hide it).
+  photo: { src: "/about/hassan-raza.webp", width: 960, height: 1200 } as null | { src: string; width: number; height: number },
   photoAlt: "Hassan Raza, full-stack software engineer in Karachi",
 } as const;
 

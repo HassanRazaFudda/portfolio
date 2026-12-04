@@ -42,9 +42,9 @@ export default function AboutPage() {
               alt={site.photoAlt}
               width={site.photo.width}
               height={site.photo.height}
-              sizes="(min-width: 768px) 30vw, 100vw"
+              sizes="(min-width: 768px) 30vw, 384px"
               preload
-              className="w-full rounded-3xl"
+              className="w-full max-w-sm rounded-3xl md:max-w-none"
             />
           </div>
         )}

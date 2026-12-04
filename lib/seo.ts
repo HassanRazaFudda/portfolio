@@ -43,6 +43,7 @@ export const personLd = {
   name: site.name,
   jobTitle: site.jobTitle,
   url: site.url,
+  ...(site.photo ? { image: `${site.url}${site.photo.src}` } : {}),
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Karachi", addressRegion: "Sindh", addressCountry: "PK" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sindh Madressatul Islam University" },
