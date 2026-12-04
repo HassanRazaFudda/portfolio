@@ -603,3 +603,42 @@ Removed from the current site: "Asasa Tech" as an employer, "AI Advisor" as a fe
 | /insights blog | Not built yet | An empty blog page is thin content and hurts SEO |
 | Missing project facts | Only known facts are written. No links, features or tech that you did not give me. | Brief: never fill a gap with a guess |
 | Screenshots and photo | [NEEDED] Text-only layout until you send them | No fake or stock images |
+
+## 14. Service page FAQs (added 5 Dec 2026)
+
+Shown on each service page under "Common questions", with FAQPage structured data. Written only from facts already approved in this file.
+
+### AI automation for your business (/services/ai-automation)
+- **What kind of tasks can be automated?** Tasks that follow the same steps every time: replying to common customer messages, following up on leads, and copying orders or enquiries into Google Sheets or your CRM. If someone on your team does the same thing by hand every day, it is usually a good place to start.
+- **Do I have to change the tools my team uses?** No. The automation works with the tools you already use, such as WhatsApp, Shopify, Google Sheets and your database. Your team keeps working the way they do now, with less typing.
+- **How do I know what to automate first?** In our first conversation, you tell me how a normal day runs. I point out the tasks that repeat most and take the most time. The written plan I send says which ones I would start with and why, with the price and timeline.
+
+### AI assistants and chatbots (/services/ai-chatbots)
+- **Which channels can the assistant reply on?** WhatsApp, Instagram and your website chat. It can also answer live voice calls from your website. Every message arrives in one shared inbox, so your team sees all conversations in one place.
+- **What happens when the assistant cannot answer a question?** It passes the chat to someone on your team. They see the whole conversation and continue from where the assistant stopped, so the customer does not have to repeat themselves.
+- **Where does the assistant get its answers?** From your own information: your product list, your prices and your business details. It is set up to answer from what you give it, so its answers match what you actually sell.
+- **Can customers place orders inside the chat?** Yes. The assistant can show products and take orders in the chat, and send them straight to your Shopify store.
+
+### Connect AI to your existing tools (/services/connect-ai-to-your-tools)
+- **What is MCP?** MCP stands for Model Context Protocol. Think of it as a standard plug that lets an AI assistant like Claude use one of your tools, such as your store or a spreadsheet, with only the access you choose to give it.
+- **Is it safe to give AI access to my business data?** You decide what the AI can see and what it is allowed to change. I set clear limits for each tool, for example letting it read orders without being able to edit them.
+- **Which tools can AI be connected to?** Shopify, Google Sheets, CRMs and databases are common examples. If a tool lets other software connect to it, I can usually connect AI to it too.
+
+### Custom software and internal tools (/services/custom-software)
+- **Why not just use ready-made software?** If a ready-made tool fits your business well, use it. Custom software makes sense when your team fills the gaps with spreadsheets and WhatsApp groups because the ready-made tool only fits halfway.
+- **Who owns the software when it is finished?** You do. Once the project is paid for, the code, the accounts and the data belong to your business. Everything runs in accounts you control, so you are never locked in to me.
+- **How does a project start?** We talk about how your business works today and what slows you down. Then I send you a written plan with the price and timeline before any work starts.
+
+### SaaS product development (/services/saas-development)
+- **Can you build the whole product on your own?** Yes. I plan and build every part: the system behind it, the database, the screens your customers use, and the server it runs on. I built Convitor this way, on my own, from the first plan to a live product.
+- **What goes into the first version?** Only what your first customers need to sign up, use the main feature and pay. We agree on the list in writing before I start, so the first version launches sooner and you can learn from real users.
+- **Do you help after launch?** Yes. I handle the launch and hosting, and I fix any problems that come from my work. If you want ongoing help, such as new features or updates, we agree on a simple monthly arrangement.
+
+### Fixing slow or unreliable systems (/services/fix-slow-software)
+- **How do you find out why my software is slow?** I measure which pages and reports are slow and trace each one to its cause. In many systems the cause is the database queries behind a page, which can be rewritten to do the same job much faster.
+- **Do you need to rebuild the whole system?** Not necessarily. I start by finding the cause and fixing that. If part of the system does need to be rebuilt, the written plan says so and explains why before any work starts.
+- **Can you work on software that someone else built?** Yes. I start by reading the code and learning how it works before I change anything, so fixes do not break the parts that already work.
+
+## 15. /llms.txt
+
+A plain-text summary for AI assistants, generated from the content files (services, case studies, home FAQ, contact details). No extra copy.

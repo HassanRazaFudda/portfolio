@@ -37,6 +37,10 @@ export default async function ServicePage({ params }: Props) {
             provider: { "@id": `${site.url}/#person` },
             areaServed: "Worldwide",
           },
+          {
+            "@type": "FAQPage",
+            mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -117,6 +121,27 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title" className="border-t border-line">
+        <div className="wrap grid gap-10 py-20 md:grid-cols-12 md:py-24">
+          <h2 id="faq-title" className="text-4xl md:col-span-4 md:text-5xl" data-reveal>
+            Common questions
+          </h2>
+          <div className="md:col-span-7 md:col-start-6">
+            {s.faq.map((f) => (
+              <details key={f.q} className="group border-b border-line-strong" data-reveal>
+                <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-lg font-medium text-ink md:text-xl">
+                  {f.q}
+                  <span aria-hidden="true" className="faq-icon mt-1 text-2xl leading-none text-accent transition-transform duration-300">
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-2xl pb-7 text-ink-2">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

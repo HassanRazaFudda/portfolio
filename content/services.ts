@@ -10,6 +10,7 @@ export type Service = {
   howItWorks?: string[];
   looksLike: string[];
   related: { slug: string; name: string; text: string }[];
+  faq: { q: string; a: string }[];
 };
 
 export const services: Service[] = [
@@ -34,6 +35,20 @@ export const services: Service[] = [
       { slug: "convitor", name: "Convitor", text: "an AI assistant that answers customers and creates Shopify orders from the chat." },
       { slug: "orbit", name: "Orbit", text: "market research and ad campaign creation done automatically." },
     ],
+    faq: [
+      {
+        q: "What kind of tasks can be automated?",
+        a: "Tasks that follow the same steps every time: replying to common customer messages, following up on leads, and copying orders or enquiries into Google Sheets or your CRM. If someone on your team does the same thing by hand every day, it is usually a good place to start.",
+      },
+      {
+        q: "Do I have to change the tools my team uses?",
+        a: "No. The automation works with the tools you already use, such as WhatsApp, Shopify, Google Sheets and your database. Your team keeps working the way they do now, with less typing.",
+      },
+      {
+        q: "How do I know what to automate first?",
+        a: "In our first conversation, you tell me how a normal day runs. I point out the tasks that repeat most and take the most time. The written plan I send says which ones I would start with and why, with the price and timeline.",
+      },
+    ],
   },
   {
     slug: "ai-chatbots",
@@ -55,6 +70,24 @@ export const services: Service[] = [
     ],
     related: [
       { slug: "convitor", name: "Convitor", text: "one inbox for WhatsApp, Instagram and website chat, with an AI assistant built in." },
+    ],
+    faq: [
+      {
+        q: "Which channels can the assistant reply on?",
+        a: "WhatsApp, Instagram and your website chat. It can also answer live voice calls from your website. Every message arrives in one shared inbox, so your team sees all conversations in one place.",
+      },
+      {
+        q: "What happens when the assistant cannot answer a question?",
+        a: "It passes the chat to someone on your team. They see the whole conversation and continue from where the assistant stopped, so the customer does not have to repeat themselves.",
+      },
+      {
+        q: "Where does the assistant get its answers?",
+        a: "From your own information: your product list, your prices and your business details. It is set up to answer from what you give it, so its answers match what you actually sell.",
+      },
+      {
+        q: "Can customers place orders inside the chat?",
+        a: "Yes. The assistant can show products and take orders in the chat, and send them straight to your Shopify store.",
+      },
     ],
   },
   {
@@ -82,6 +115,20 @@ export const services: Service[] = [
       { slug: "convitor", name: "Convitor", text: "an AI assistant connected to Shopify, so customers can browse and order inside the chat." },
       { slug: "orbit", name: "Orbit", text: "AI connected to Meta and LinkedIn to create ad campaigns and posts." },
     ],
+    faq: [
+      {
+        q: "What is MCP?",
+        a: "MCP stands for Model Context Protocol. Think of it as a standard plug that lets an AI assistant like Claude use one of your tools, such as your store or a spreadsheet, with only the access you choose to give it.",
+      },
+      {
+        q: "Is it safe to give AI access to my business data?",
+        a: "You decide what the AI can see and what it is allowed to change. I set clear limits for each tool, for example letting it read orders without being able to edit them.",
+      },
+      {
+        q: "Which tools can AI be connected to?",
+        a: "Shopify, Google Sheets, CRMs and databases are common examples. If a tool lets other software connect to it, I can usually connect AI to it too.",
+      },
+    ],
   },
   {
     slug: "custom-software",
@@ -107,6 +154,20 @@ export const services: Service[] = [
       { slug: "order-booker", name: "Order Booker", text: "a field sales app with a manager dashboard." },
       { slug: "lulwah-fashion", name: "Lulwah Fashion", text: "an online store for a UAE fashion retailer." },
     ],
+    faq: [
+      {
+        q: "Why not just use ready-made software?",
+        a: "If a ready-made tool fits your business well, use it. Custom software makes sense when your team fills the gaps with spreadsheets and WhatsApp groups because the ready-made tool only fits halfway.",
+      },
+      {
+        q: "Who owns the software when it is finished?",
+        a: "You do. Once the project is paid for, the code, the accounts and the data belong to your business. Everything runs in accounts you control, so you are never locked in to me.",
+      },
+      {
+        q: "How does a project start?",
+        a: "We talk about how your business works today and what slows you down. Then I send you a written plan with the price and timeline before any work starts.",
+      },
+    ],
   },
   {
     slug: "saas-development",
@@ -131,6 +192,20 @@ export const services: Service[] = [
       { slug: "order-booker", name: "Order Booker", text: "turned into a SaaS product with its own website and sign-up." },
       { slug: "orbit", name: "Orbit", text: "the system behind an AI marketing platform." },
     ],
+    faq: [
+      {
+        q: "Can you build the whole product on your own?",
+        a: "Yes. I plan and build every part: the system behind it, the database, the screens your customers use, and the server it runs on. I built Convitor this way, on my own, from the first plan to a live product.",
+      },
+      {
+        q: "What goes into the first version?",
+        a: "Only what your first customers need to sign up, use the main feature and pay. We agree on the list in writing before I start, so the first version launches sooner and you can learn from real users.",
+      },
+      {
+        q: "Do you help after launch?",
+        a: "Yes. I handle the launch and hosting, and I fix any problems that come from my work. If you want ongoing help, such as new features or updates, we agree on a simple monthly arrangement.",
+      },
+    ],
   },
   {
     slug: "fix-slow-software",
@@ -154,6 +229,20 @@ export const services: Service[] = [
       { slug: "ticketbox", name: "TicketBox.mu", text: "admin reports from 1 to 2 minutes down to under 10 seconds." },
       { slug: "order-booker", name: "Order Booker", text: "an unreliable app and dashboard made dependable." },
       { slug: "turnbnb", name: "TurnBnB", text: "a database layer redesigned for a team in three countries." },
+    ],
+    faq: [
+      {
+        q: "How do you find out why my software is slow?",
+        a: "I measure which pages and reports are slow and trace each one to its cause. In many systems the cause is the database queries behind a page, which can be rewritten to do the same job much faster.",
+      },
+      {
+        q: "Do you need to rebuild the whole system?",
+        a: "Not necessarily. I start by finding the cause and fixing that. If part of the system does need to be rebuilt, the written plan says so and explains why before any work starts.",
+      },
+      {
+        q: "Can you work on software that someone else built?",
+        a: "Yes. I start by reading the code and learning how it works before I change anything, so fixes do not break the parts that already work.",
+      },
     ],
   },
 ];
