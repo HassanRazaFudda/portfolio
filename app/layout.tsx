@@ -1,93 +1,56 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { ViewTransition } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
+import { site } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  weight: ["400", "500", "700"],
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.hassan-raza.live"),
-  applicationName: "Hassan Raza Portfolio",
-  title: {
-    default: "Hassan Raza - Senior Node.js Developer & Software Architect",
-    template: "%s | Hassan Raza",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: "Custom Software and AI Automation | Hassan Raza", template: "%s | Hassan Raza" },
   description:
-    "Senior Node.js developer and software architect building scalable backend systems, REST APIs, NestJS applications, database optimizations, and AI workflow integrations.",
-  alternates: {
-    canonical: "/",
-  },
-  keywords: [
-    "Hassan Raza",
-    "Node.js Developer",
-    "Software Architect",
-    "Backend Engineer",
-    "NestJS",
-    "PostgreSQL",
-    "MongoDB",
-    "AWS",
-    "TypeScript",
-    "REST API Developer",
-    "AI Integration Developer",
-    "MongoDB Developer",
-    "PostgreSQL Developer",
-    "NestJS Developer",
-    "Backend Consultant",
-  ],
-  authors: [{ name: "Hassan Raza" }],
-  creator: "Hassan Raza",
-  publisher: "Hassan Raza",
-  category: "Technology",
-  openGraph: {
-    title: "Hassan Raza - Senior Node.js Developer & Software Architect",
-    description:
-      "Backend engineering portfolio covering Node.js, NestJS, REST APIs, MongoDB, PostgreSQL, AWS, and AI workflow integrations.",
-    url: "/",
-    siteName: "Hassan Raza",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Hassan Raza - Senior Node.js Developer and Software Architect",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hassan Raza - Senior Node.js Developer & Software Architect",
-    description:
-      "Backend engineering portfolio covering Node.js, NestJS, REST APIs, MongoDB, PostgreSQL, AWS, and AI workflow integrations.",
-    images: ["/twitter-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    "Full-stack software engineer in Karachi. I build custom software, WhatsApp and Instagram AI assistants, and automation for businesses worldwide.",
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: { siteName: site.name, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f4f1ea",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#0A0A0A] text-[#e5e2e1]">
-        {children}
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks that JS runs, so scroll-reveal styles only apply when they can be undone. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to main content
+        </a>
+        <Header />
+        <ViewTransition>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+        </ViewTransition>
+        <Footer />
+        <Motion />
       </body>
     </html>
   );

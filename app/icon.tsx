@@ -1,10 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const size = {
-  width: 64,
-  height: 64,
-};
-
+export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -17,21 +13,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0A",
-          border: "4px solid #4EDEA3",
+          background: "#1e5b47",
           borderRadius: 14,
-          color: "#4EDEA3",
-          fontFamily: "Arial, sans-serif",
-          fontSize: 24,
-          fontWeight: 900,
-          letterSpacing: 0,
+          color: "#f4f1ea",
+          fontFamily: "Georgia, serif",
+          fontSize: 38,
         }}
       >
-        HR
+        H
       </div>
     ),
-    {
-      ...size,
-    }
+    size,
   );
 }

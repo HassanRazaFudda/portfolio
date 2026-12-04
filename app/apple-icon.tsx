@@ -1,10 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const size = {
-  width: 180,
-  height: 180,
-};
-
+export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 export default function AppleIcon() {
@@ -17,21 +13,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0A",
-          border: "10px solid #4EDEA3",
-          borderRadius: 36,
-          color: "#4EDEA3",
-          fontFamily: "Arial, sans-serif",
-          fontSize: 68,
-          fontWeight: 900,
-          letterSpacing: 0,
+          background: "#1e5b47",
+          color: "#f4f1ea",
+          fontFamily: "Georgia, serif",
+          fontSize: 110,
         }}
       >
-        HR
+        H
       </div>
     ),
-    {
-      ...size,
-    }
+    size,
   );
 }
