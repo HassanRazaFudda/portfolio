@@ -16,8 +16,8 @@ export default function AboutPage() {
     <>
       <JsonLd
         data={graph(
-          { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: { "@id": `${site.url}/#person` } },
-          personLd,
+          // The Person sits inside ProfilePage, the shape Google's profile page validator expects.
+          { "@type": "ProfilePage", url: `${site.url}/about`, mainEntity: personLd },
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "About", path: "/about" },
